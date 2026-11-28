@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8546d0f767bbef97c449579da7aeb73ac74cb  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rptGrafikObservasiTTVObatRM30" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="10" bottomMargin="10" uuid="0f505995-42c1-4cc5-b34d-0896041d3a30">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="koneksi"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="namars" class="java.lang.String"/>
+	<parameter name="alamatrs" class="java.lang.String"/>
+	<parameter name="kotars" class="java.lang.String"/>
+	<parameter name="propinsirs" class="java.lang.String"/>
+	<parameter name="kontakrs" class="java.lang.String"/>
+	<parameter name="emailrs" class="java.lang.String"/>
+	<parameter name="logo" class="java.io.InputStream"/>
+	<parameter name="norawat" class="java.lang.String"/>
+	<parameter name="periode_ke" class="java.lang.Integer"/>
+	<parameter name="grafik_image" class="java.io.InputStream"/>
+	<parameter name="grafik_images" class="java.util.Map"/>
+	<parameter name="total_lembar" class="java.lang.Integer"/>
+	<parameter name="finger" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select g.no_rawat, p.no_rkm_medis, p.nm_pasien, p.jk, date_format(p.tgl_lahir,'%d/%m/%Y') as tgl_lahir,
+       rp.umurdaftar, rp.sttsumur,
+       date_format(ifnull((select min(ki2.tgl_masuk) from kamar_inap ki2 where ki2.no_rawat=rp.no_rawat), rp.tgl_registrasi),'%d/%m/%Y') as tgl_registrasi,
+       ifnull((select ifnull(concat(ki.kd_kamar, ' - ', b.nm_bangsal), ki.kd_kamar)
+               from kamar_inap ki left join kamar km on ki.kd_kamar=km.kd_kamar
+               left join bangsal b on km.kd_bangsal=b.kd_bangsal
+               where ki.no_rawat=g.no_rawat order by ki.tgl_masuk desc, ki.jam_masuk desc limit 1),
+              ifnull(pk.nm_poli,'IGD')) as kamar,
+       g.periode_ke, date_format(g.tgl_mulai,'%d/%m/%Y') as tgl_mulai, date_format(g.tgl_akhir,'%d/%m/%Y') as tgl_akhir,
+       g.hari_rawat_ke,
+       coalesce(nullif(d2.nm_dokter,''), nullif(d.nm_dokter,''), '') as dpjp,
+       ifnull(pt.nama,'') as perawat,
+       coalesce(nullif(nullif(trim(pt_tte.nama),''),'-'), nullif(nullif(trim(d_tte.nm_dokter),''),'-'), nullif(nullif(trim(k.nip_petugas),''),'-'), nullif(nullif(trim(pt.nama),''),'-'), nullif(nullif(trim(d_in.nm_dokter),''),'-'), nullif(nullif(trim(g.nip),''),'-'), '-') as perawat_penandatangan,
+       ifnull(k.status_tte,'Belum Validasi') as status_tte, ifnull(k.hash_dokumen,'') as hash_dokumen
+from grafik_observasi_ttv_rm30 g
+inner join reg_periksa rp on g.no_rawat=rp.no_rawat
+inner join pasien p on rp.no_rkm_medis=p.no_rkm_medis
+left join poliklinik pk on rp.kd_poli=pk.kd_poli
+left join dokter d on g.kd_dokter=d.kd_dokter
+left join dokter d2 on d2.kd_dokter = (select dr.kd_dokter from dpjp_ranap dr where dr.no_rawat=g.no_rawat order by dr.kd_dokter limit 1)
+left join petugas pt on g.nip=pt.nip
+left join dokter d_in on g.nip=d_in.kd_dokter
+left join grafik_observasi_ttv_rm30_konfirmasi k on g.no_rawat=k.no_rawat and g.periode_ke=k.periode_ke
+left join petugas pt_tte on k.nip_petugas=pt_tte.nip
+left join dokter d_tte on k.nip_petugas=d_tte.kd_dokter
+where g.no_rawat=$P{norawat} and ($P{periode_ke} is null or $P{periode_ke}=0 or g.periode_ke=$P{periode_ke})
+order by g.periode_ke asc]]>
+	</queryString>
+	<field name="no_rawat" class="java.lang.String"/>
+	<field name="no_rkm_medis" class="java.lang.String"/>
+	<field name="nm_pasien" class="java.lang.String"/>
+	<field name="jk" class="java.lang.String"/>
+	<field name="tgl_lahir" class="java.lang.String"/>
+	<field name="umurdaftar" class="java.lang.Integer"/>
+	<field name="sttsumur" class="java.lang.String"/>
+	<field name="tgl_registrasi" class="java.lang.String"/>
+	<field name="kamar" class="java.lang.String"/>
+	<field name="periode_ke" class="java.lang.Integer"/>
+	<field name="tgl_mulai" class="java.lang.String"/>
+	<field name="tgl_akhir" class="java.lang.String"/>
+	<field name="hari_rawat_ke" class="java.lang.String"/>
+	<field name="dpjp" class="java.lang.String"/>
+	<field name="perawat" class="java.lang.String"/>
+	<field name="perawat_penandatangan" class="java.lang.String"/>
+	<field name="status_tte" class="java.lang.String"/>
+	<field name="hash_dokumen" class="java.lang.String"/>
+	<background>
+		<band splitType="Prevent"/>
+	</background>
+	<pageHeader>
+		<band height="108" splitType="Prevent">
+			<rectangle>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="802" height="104" backcolor="#FFFFFF" uuid="d6148332-6126-407d-8153-568eb219ec91"/>
+				<graphicElement>
+					<pen lineWidth="1.0" lineColor="#CBD5E1"/>
+				</graphicElement>
+			</rectangle>
+			<image scaleImage="FillFrame" onErrorType="Blank">
+				<reportElement x="8" y="10" width="48" height="52" uuid="9c11812d-faeb-4e01-9ff4-a957a022d4f2"/>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="64" y="6" width="460" height="14" forecolor="#0F766E" uuid="69a842f1-9ee0-4497-b2f4-79fae7c91e70"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Segoe UI" size="10.5" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{namars} != null ? $P{namars} : ""]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="64" y="21" width="460" height="11" forecolor="#64748B" uuid="885ecb3e-e67c-4731-9252-fc6cfb33d458"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="Segoe UI" size="7.5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($P{alamatrs} != null ? $P{alamatrs} : "") + ", " + ($P{kotars} != null ? $P{kotars} : "") + ", " + ($P{propinsirs} != null ? $P{propinsirs} : "")]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="64" y="34" width="460" height="11" forecolor="#64748B" uuid="885ecb3e-e67c-4731-9252-fc6cfb33d459"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Segoe UI" size="7.5"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Kontak: " + ($P{kontakrs} != null ? $P{kontakrs} : "-") + " | Email: " + ($P{emailrs} != null ? $P{emailrs} : "-")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="64" y="48" width="460" height="14" forecolor="#1E293B" uuid="44990264-b844-482d-8ee2-70b7f6c310c8"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Segoe UI" size="9.5" isBold="true"/>
+				</textElement>
+				<text><![CDATA[GRAFIK OBSERVASI TANDA VITAL, CAIRAN & OBAT (RM 30)]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="64" y="64" width="460" height="14" forecolor="#0F766E" uuid="b1945199-a99e-4c7b-9c71-f925b3310899"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Segoe UI" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Lembar " + ($F{periode_ke} != null ? $F{periode_ke} : 1) + ($P{total_lembar} != null && $P{total_lembar} > 1 ? " dari " + $P{total_lembar} : "") + "  |  Periode: " + ($F{hari_rawat_ke} != null ? $F{hari_rawat_ke} : "-") + " (" + ($F{tgl_mulai} != null ? $F{tgl_mulai} : "-") + " s/d " + ($F{tgl_akhir} != null ? $F{tgl_akhir} : "-") + ")"]]></textFieldExpression>
+			</textField>
+			<frame>
+				<reportElement mode="Opaque" x="530" y="5" width="265" height="94" backcolor="#F8FAFC" uuid="d6148332-6126-407d-8153-568eb219ec92"/>
+				<box>
+					<pen lineWidth="1.0" lineColor="#CBD5E1"/>
+				</box>
+				<frame>
+					<reportElement positionType="Float" x="6" y="4" width="254" height="13" uuid="31a00001-0001-4000-8000-000000000001"/>
+					<staticText>
+						<reportElement x="0" y="0" width="68" height="13" uuid="61f6291a-7b3b-4861-bbbc-a2f026364bf9"/>
+						<textElement verticalAlignment="Middle">
+							<font fontName="Segoe UI" size="7.5" isBold="true"/>
+						</textElement>
+						<text><![CDATA[No. RM]]></text>
+					</staticText>
+					<textField isStretchWithOverflow="true">
+						<reportElement x="69" y="0" width="185" height="13" uuid="19b91e4a-9eb5-4428-ba7c-aaaeef24a138"/>
+						<textElement verticalAlignment="Middle">
+							<font fontName="Segoe UI" size="7.5" isBold="true"/>
+						</textElement>
+						<textFieldExpression><![CDATA[": " + ($F{no_rkm_medis} != null ? $F{no_rkm_medis} : "-")]]></textFieldExpression>
+					</textField>
+				</frame>
+				<frame>
+					<reportElement positionType="Float" x="6" y="18" width="254" height="13" uuid="31a00001-0001-4000-8000-000000000002"/>
+					<staticText>
+						<reportElement x="0" y="0" width="68" height="13" uuid="fbb8d4ef-ca02-4fc9-b5bf-40ea9ebca946"/>
+						<textElement verticalAlignment="Top">
+							<font fontName="Segoe UI" size="7.5" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Nama Pasien]]></text>
+					</staticText>
+					<textField isStretchWithOverflow="true">
+						<reportElement x="69" y="0" width="185" height="13" uuid="67f62d16-c735-42d4-bbdb-5cb414c27591"/>
+						<textElement verticalAlignment="Top">
+							<font fontName="Segoe UI" size="7.5"/>
+						</textElement>
+						<textFieldExpression><![CDATA[": " + ($F{nm_pasien} != null ? $F{nm_pasien} : "-") + " (" + ($F{jk} != null ? $F{jk} : "-") + ")"]]></textFieldExpression>
+					</textField>
+				</frame>
+				<frame>
+					<reportElement positionType="Float" x="6" y="33" width="254" height="13" uuid="31a00001-0001-4000-8000-000000000003"/>
+					<staticText>
+						<reportElement x="0" y="0" width="68" height="13" uuid="70bf7efd-88b9-478a-a5f1-5ae28a2a7aa8"/>
+						<textElement verticalAlignment="Middle">
+							<font fontName="Segoe UI" size="7.5" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Tgl Lahir/Umur]]></text>
+					</staticText>
+					<textField isStretchWithOverflow="true">
+						<reportElement x="69" y="0" width="185" height="13" uuid="76e82845-6677-4b8c-ab2f-1a967f0f671c"/>
+						<textElement verticalAlignment="Middle">
+							<font fontName="Segoe UI" size="7.5"/>
+						</textElement>
+						<textFieldExpression><![CDATA[": " + ($F{tgl_lahir} != null ? $F{tgl_lahir} : "-") + " (" + ($F{umurdaftar} != null ? $F{umurdaftar} : "0") + " " + ($F{sttsumur} != null ? $F{sttsumur} : "") + ")"]]></textFieldExpression>
+					</textField>
+				</frame>
+				<frame>
+					<reportElement positionType="Float" x="6" y="48" width="254" height="13" uuid="31a00001-0001-4000-8000-000000000004"/>
+					<staticText>
+						<reportElement x="0" y="0" width="68" height="13" uuid="885ecb3e-e67c-4731-9252-fc6cfb33d455"/>
+						<textElement verticalAlignment="Middle">
+							<font fontName="Segoe UI" size="7.5" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Tgl Masuk]]></text>
+					</staticText>
+					<textField isStretchWithOverflow="true">
+						<reportElement x="69" y="0" width="185" height="13" uuid="885ecb3e-e67c-4731-9252-fc6cfb33d456"/>
+						<textElement verticalAlignment="Middle">
+							<font fontName="Segoe UI" size="7.5"/>
+						</textElement>
+						<textFieldExpression><![CDATA[": " + ($F{tgl_registrasi} != null ? $F{tgl_registrasi} : "-")]]></textFieldExpression>
+					</textField>
+				</frame>
+				<frame>
+					<reportElement positionType="Float" x="6" y="63" width="254" height="13" uuid="31a00001-0001-4000-8000-000000000005"/>
+					<staticText>
+						<reportElement x="0" y="0" width="68" height="13" uuid="3d942fb8-2519-45d6-84e9-eb6368d90218"/>
+						<textElement verticalAlignment="Top">
+							<font fontName="Segoe UI" size="7.5" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Kamar / Bed]]></text>
+					</staticText>
+					<textField isStretchWithOverflow="true">
+						<reportElement x="69" y="0" width="185" height="13" uuid="2a562ef0-f655-4422-92eb-bca080064560"/>
+						<textElement verticalAlignment="Top">
+							<font fontName="Segoe UI" size="7.5"/>
+						</textElement>
+						<textFieldExpression><![CDATA[": " + ($F{kamar} != null ? $F{kamar} : "-")]]></textFieldExpression>
+					</textField>
+				</frame>
+			</frame>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="352" splitType="Prevent">
+			<rectangle>
+				<reportElement x="0" y="2" width="802" height="348" backcolor="#FFFFFF" uuid="d6148332-6126-407d-8153-568eb219ec93"/>
+				<graphicElement>
+					<pen lineWidth="1.0" lineColor="#94A3B8"/>
+				</graphicElement>
+			</rectangle>
+			<image scaleImage="RetainShape" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement x="2" y="4" width="798" height="344" uuid="885ecb3e-e67c-4731-9252-fc6cfb33d466">
+					<printWhenExpression><![CDATA[($P{grafik_images} != null && $P{grafik_images}.get($F{periode_ke}) != null) || $P{grafik_image} != null]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[($P{grafik_images} != null && $P{grafik_images}.get($F{periode_ke}) != null) ? (java.io.InputStream) $P{grafik_images}.get($F{periode_ke}) : $P{grafik_image}]]></imageExpression>
+			</image>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="70" splitType="Prevent">
+			<staticText>
+				<reportElement x="0" y="4" width="350" height="12" forecolor="#64748B" uuid="885ecb3e-e67c-4731-9252-fc6cfb33d467"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Segoe UI" size="8"/>
+				</textElement>
+				<text><![CDATA[No. Dokumen: RM 30 - RSUD Demang Sepulau Raya]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="0" y="17" width="480" height="13" forecolor="#0F766E" uuid="885ecb3e-e67c-4731-9252-fc6cfb33d468"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Segoe UI" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Status Dokumen: " + ($F{status_tte} != null ? $F{status_tte} : "Belum Validasi") + (($F{hash_dokumen} != null && !$F{hash_dokumen}.trim().isEmpty()) ? " (Kode: " + $F{hash_dokumen} + ")" : "")]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="0" y="33" width="200" height="12" forecolor="#64748B" uuid="885ecb3e-e67c-4731-9252-fc6cfb33d472"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Segoe UI" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement x="520" y="6" width="48" height="48" isRemoveLineWhenBlank="true" uuid="885ecb3e-e67c-4731-9252-fc6cfb33d471">
+					<printWhenExpression><![CDATA[$P{finger} != null && !$P{finger}.trim().isEmpty() && "Tervalidasi TTE".equalsIgnoreCase($F{status_tte})]]></printWhenExpression>
+				</reportElement>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
+					<jr:codeExpression><![CDATA[$P{finger}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
+			<staticText>
+				<reportElement x="580" y="4" width="220" height="13" uuid="885ecb3e-e67c-4731-9252-fc6cfb33d469"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Segoe UI" size="8"/>
+				</textElement>
+				<text><![CDATA[Perawat / Petugas Penanggung Jawab,]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="580" y="48" width="220" height="18" uuid="885ecb3e-e67c-4731-9252-fc6cfb33d470"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Segoe UI" size="8" isBold="true" isUnderline="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{perawat_penandatangan} != null && !$F{perawat_penandatangan}.trim().isEmpty()) ? $F{perawat_penandatangan} : "-"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

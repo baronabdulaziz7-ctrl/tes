@@ -1,0 +1,77 @@
+/*!
+ * Bootstrap v4.0.0-beta.2 (https://getbootstrap.com)
+ * Copyright 2011-2017 The Bootstrap Authors
+ * Copyright 2011-2017 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ */:root{}
+/*# sourceMappingURL=bootstrap.min.css.map */
+
+/* Antigravity Global Theme Variables & Override */
+:root {
+	--navy: #17324d;
+	--teal: #0d9488;
+	--teal-dark: #0f766e;
+	--teal-light: #f0fdfa;
+	--row-alt: #f8fafc;
+	--danger: #dc2626;
+	--warning: #f59e0b;
+	--success: #16a34a;
+}
+
+.text-dark {
+	color: var(--navy) !important;
+}
+
+.btn-primary, .btn-secondary {
+	background-color: var(--teal) !important;
+	border-color: var(--teal-dark) !important;
+	color: #ffffff !important;
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+	background-color: var(--teal-dark) !important;
+	border-color: var(--teal-dark) !important;
+	color: #ffffff !important;
+}
+
+.btn-outline-primary, .btn-outline-secondary {
+	color: var(--teal) !important;
+	border-color: var(--teal) !important;
+	background-color: transparent !important;
+}
+
+.btn-outline-primary:hover, .btn-outline-secondary:hover {
+	color: #ffffff !important;
+	background-color: var(--teal) !important;
+	border-color: var(--teal-dark) !important;
+}
+
+.btn-danger {
+	background-color: var(--danger) !important;
+	border-color: var(--danger) !important;
+	color: #ffffff !important;
+}
+
+.btn-warning {
+	background-color: var(--warning) !important;
+	border-color: var(--warning) !important;
+	color: var(--navy) !important;
+}
+
+.btn-success {
+	background-color: var(--success) !important;
+	border-color: var(--success) !important;
+	color: #ffffff !important;
+}
+
+table tr:nth-child(even), table tr.text-dark:nth-child(even) td {
+	background-color: var(--row-alt);
+}
+
+table tr:nth-child(odd), table tr.text-dark:nth-child(odd) td {
+	background-color: #ffffff;
+}
+
+tr.selected td, tr.terpilih td, .selected td, .terpilih td, tr.selected-row td, .selected-row td, tr.selected, .selected, tr.selected-row, .selected-row { background-color: #ccfbf1 !important; color: #1e3a5f !important; }
+tr.selected td:first-child, tr.terpilih td:first-child, .selected td:first-child, .terpilih td:first-child, tr.selected-row td:first-child, .selected-row td:first-child { border-left: 3px solid #0d9488 !important; box-shadow: inset 3px 0 0 #0d9488 !important; }
+tr.selected td a, tr.terpilih td a, .selected td a, .terpilih td a, tr.selected-row td a, .selected-row td a { color: #1e3a5f !important; }
